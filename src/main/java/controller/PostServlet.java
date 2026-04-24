@@ -45,8 +45,20 @@ public class PostServlet extends HttpServlet {
         int userId = user.getId();
 
         // ===== Lấy danh sách bài viết =====
-        List<Post> posts = postDAO.getFeedPosts(userId);
+//        List<Post> posts = postDAO.getFeedPosts(userId);
+//        request.setAttribute("posts", posts);
+        
+        int page = 1;
+        int pageSize = 2;
+
+        if (request.getParameter("page") != null) {
+            page = Integer.parseInt(request.getParameter("page"));
+        }
+
+        List<Post> posts = postDAO.getFeedPosts(userId, page, pageSize);
+
         request.setAttribute("posts", posts);
+        request.setAttribute("currentPage", page);
 
         // ===== Gợi ý follow =====
         List<User> allUsers = userDAO.getAllUsers();

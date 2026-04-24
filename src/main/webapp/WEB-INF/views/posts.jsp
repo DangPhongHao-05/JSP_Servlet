@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="<%= request.getContextPath() %>/style/posts.css">
 </head>
 <body>
-
 <%
     User user = (User) request.getAttribute("user");
     List<Post> posts = (List<Post>) request.getAttribute("posts");
@@ -25,7 +24,7 @@
     <div class="user-info">
         <i class="fas fa-user-circle" style="color: #3b82f6; font-size: 20px;"></i>
         <span>Xin chào, <b><%= user.getUsername() %></b></span>
-        <a href="http://localhost:8080/SocialDemo/login" class="logout-btn">
+        <a href="<%= request.getContextPath() %>/login" class="logout-btn">
             <i class="fas fa-sign-out-alt"></i>
             Đăng xuất
         </a>
@@ -71,10 +70,10 @@
             <div class="toggle-container">
                 <span class="toggle-label">Trạng thái:</span>
                 <label class="toggle-switch">
-                    <input type="checkbox" name="status" value="published" checked>
+                    <input type="checkbox" id="statusToggle" name="status" value="published" checked>
                     <span class="toggle-slider"></span>
                 </label>
-                <span>Published</span>
+                <span id="toggleStatusText">Published</span>
             </div>
 
             <button type="submit" class="submit-btn">
@@ -96,7 +95,7 @@
       </div>
 
       <!-- LOOP POSTS -->
-      <%
+ <!--      <%
           for(Post post : posts){
       %>
       <div class="post">
@@ -144,7 +143,62 @@
       <%
           }
       %>
+--> 
 
+<!-- POSTS CONTAINER -->
+<div id="post-container">
+
+<%
+    for(Post post : posts){
+%>
+
+<div class="post">
+
+    <div class="content">
+        <h4><%= post.getTitle() %></h4>
+
+        <div class="meta">
+            <span><i class="far fa-clock"></i> <%= post.getCreatedAt() %></span>
+
+            <%
+                if("published".equals(post.getStatus())){
+            %>
+                <span class="status-badge status-published-badge">
+                    <i class="fas fa-globe"></i> Công khai
+                </span>
+            <%
+                } else {
+            %>
+                <span class="status-badge status-draft-badge">
+                    <i class="fas fa-lock"></i> Bản nháp
+                </span>
+            <%
+                }
+            %>
+        </div>
+
+        <div class="post-body">
+            <%= post.getBody() %>
+        </div>
+
+        <div class="post-actions">
+            <button>Thích</button>
+            <button>Bình luận</button>
+            <button>Chia sẻ</button>
+        </div>
+    </div>
+
+</div>
+
+<%
+    }
+%>
+
+</div>
+
+<div id="loading" style="text-align:center; display:none;">
+    <i class="fas fa-spinner fa-spin"></i> Đang tải...
+</div>
       <hr>
       <div style="text-align: center;">
           Cảm ơn bạn đã tham gia diễn đàn!
@@ -185,6 +239,10 @@
 
   </div>
 </div>
+
+<script>
+    const CONTEXT_PATH = "<%= request.getContextPath() %>";
+</script>
 
 <script src="<%= request.getContextPath() %>/js/posts.js"></script>
 
